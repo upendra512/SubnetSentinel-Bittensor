@@ -1,0 +1,4 @@
+{"uid":1,"latency_ms":100,"status":"ok","payload_valid":true}
+{"uid":2,"latency_ms":2500,"status":"ok","payload_valid":true}
+{"uid":3,"latency_ms":150,"status":"ok","payload_valid":false}
+{"uid":4,"latency_ms":180,"status":"server_error","payload_valid":false}
