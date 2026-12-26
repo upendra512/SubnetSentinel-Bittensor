@@ -1,0 +1,6 @@
+# SubnetSentinel — developer tools and infrastructure
+Starter offline diagnostic engine for response faults (timeouts, invalid payloads, error status and healthy latency). Fixtures are synthetic; no live Bittensor observations yet. 
+Next: inventory existing monitoring/testing tools, integrate official Bittensor SDK read-only metagraph adapter, verify free RPC availability, capture timestamped real public network data where permitted, design reproducible fault replay and CLI, compare against existing tools. No stake, paid node, subnet registration or private validator data. Track 2 does not need a new subnet.
+Official rules: https://www.hackquest.io/hackathons/2026-Bittensor-Global-Hackathon
+Prize payout USDC subject to KYC. Submit with open-source code, prototype, video and brief GTM pitch by 19 Jan 2027 (aim 17 Jan).
+Run: python -m unittest discover -s . -v
