@@ -7,13 +7,13 @@ import json
 from datetime import datetime, timezone
 from importlib.metadata import version
 from time import perf_counter
-from snapshot import fetch_metagraph
 
 
 def probe(client, netuid: int, *, sdk_version: str, source: str) -> dict:
     started = perf_counter()
-    event = fetch_metagraph(client, netuid, source=source)
-    graph = event["metagraph"]
+    if type(netuid) is not int or not 0 <= netuid <= 65535 or source not in {"live","synthetic"}:
+        raise ValueError("invalid netuid or provenance")
+    graph = client.subnets.metagraph(netuid=netuid)
     neurons = graph.get("neurons") if isinstance(graph, dict) else getattr(graph, "neurons", None)
     if neurons is None:
         raise ValueError("metagraph missing neuron collection; unsupported SDK response")
