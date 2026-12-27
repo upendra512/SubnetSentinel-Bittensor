@@ -4,3 +4,11 @@ Next: inventory existing monitoring/testing tools, integrate official Bittensor 
 Official rules: https://www.hackquest.io/hackathons/2026-Bittensor-Global-Hackathon
 Prize payout USDC subject to KYC. Submit with open-source code, prototype, video and brief GTM pitch by 19 Jan 2027 (aim 17 Jan).
 Run: python -m unittest discover -s . -v
+
+## Compare diagnostic windows (offline)
+Prepare two local JSONL files with uid, latency_ms, status and payload_valid fields. Run:
+```sh
+python compare_cli.py before.jsonl after.jsonl --min-samples 3 --failure-delta 0.25
+python -m unittest discover -v
+```
+The report separates regressions, recovery, sparse samples and peer churn. It does not claim a network outage from a missing peer. 21 local tests passed; actual SDK observations remain pending.
