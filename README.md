@@ -11,4 +11,4 @@ Prepare two local JSONL files with uid, latency_ms, status and payload_valid fie
 python compare_cli.py before.jsonl after.jsonl --min-samples 3 --failure-delta 0.25
 python -m unittest discover -v
 ```
-The report separates regressions, recovery, sparse samples and peer churn. It does not claim a network outage from a missing peer. 21 local tests passed; actual SDK observations remain pending.
+The report separates regressions, recovery, sparse samples and peer churn. It does not claim a network outage from a missing peer. 24 local tests passed; actual Finney metagraph read verified. See [live evidence](LIVE_EVIDENCE.md).
