@@ -26,5 +26,8 @@ jobs:
         env:
           BT_NETWORK: finney
         run: |
+          set -euo pipefail
           timeout 90s python live_probe.py --netuid 1 --live-read-only | tee observation.json
+          test -s observation.json
+          python -c 'import json; x=json.load(open("observation.json")); assert x["source"]=="live" and x["neuron_count"]>0'
           cat observation.json >> "$GITHUB_STEP_SUMMARY"
