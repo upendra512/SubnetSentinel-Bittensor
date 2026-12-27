@@ -1,0 +1,30 @@
+name: Bittensor read-only integration
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'live_probe.py'
+      - 'snapshot.py'
+      - 'test_live_probe.py'
+      - '.github/workflows/live-read.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -v
+      - name: Install pinned sponsor SDK
+        run: python -m pip install 'bittensor==11.3.15'
+      - name: Read metagraph once without wallet
+        env:
+          BT_NETWORK: finney
+        run: |
+          timeout 90s python live_probe.py --netuid 1 --live-read-only | tee observation.json
+          cat observation.json >> "$GITHUB_STEP_SUMMARY"
