@@ -12,3 +12,6 @@ python compare_cli.py before.jsonl after.jsonl --min-samples 3 --failure-delta 0
 python -m unittest discover -v
 ```
 The report separates regressions, recovery, sparse samples and peer churn. It does not claim a network outage from a missing peer. 24 local tests passed; actual Finney metagraph read verified. See [live evidence](LIVE_EVIDENCE.md).
+
+## 29 December verification
+28 Python tests passed locally. `python snapshot_compare.py before.json after.json` compares compatible chronological SDK summary captures. It validates source/network, subnet, SDK version, capture time and counts. It never infers miner health from count stability or change. Existing verified live observation is unchanged; a second live capture is required for a real comparison.
