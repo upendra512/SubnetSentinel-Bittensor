@@ -6,6 +6,8 @@ on:
       - 'live_probe.py'
       - 'live_sweep.py'
       - 'test_live_sweep.py'
+      - 'compare_sweeps.py'
+      - 'test_compare_sweeps.py'
       - 'snapshot.py'
       - 'test_live_probe.py'
       - '.github/workflows/live-read.yml'
@@ -31,7 +33,16 @@ jobs:
           set -euo pipefail
           timeout 180s python live_sweep.py --netuids 1 3 8 --live-read-only | tee observation.json
           python -c 'import json; x=json.load(open("observation.json")); assert x["source"]=="live" and x["complete"] and len(x["observations"])==3'
+      - name: Capture a second independent observation
+        env:
+          BT_NETWORK: finney
+        run: |
+          set -euo pipefail
+          timeout 180s python live_sweep.py --netuids 1 3 8 --live-read-only | tee repeat.json
+          python compare_sweeps.py observation.json repeat.json | tee comparison.json
       - name: Preserve available observation
         if: always()
         run: |
-          if [ -s observation.json ]; then cat observation.json >> "$GITHUB_STEP_SUMMARY"; fi
+          for f in observation.json repeat.json comparison.json; do
+            if [ -s "$f" ]; then cat "$f" >> "$GITHUB_STEP_SUMMARY"; fi
+          done
