@@ -1,0 +1,38 @@
+{
+  "workflow_run": "https://github.com/upendra512/SubnetSentinel-Bittensor/actions/runs/52616712642",
+  "source": "live-snapshot-comparison",
+  "complete": true,
+  "interpretation": "Changes are observational only; neither count nor latency proves miner health.",
+  "rows": [
+    {
+      "netuid": 1,
+      "status": "observed",
+      "before": 256,
+      "after": 256,
+      "count_delta": 0,
+      "interval_seconds": 20.571764,
+      "before_read_ms": 3701.8,
+      "after_read_ms": 2137.1
+    },
+    {
+      "netuid": 3,
+      "status": "observed",
+      "before": 1358,
+      "after": 1358,
+      "count_delta": 0,
+      "interval_seconds": 21.231628,
+      "before_read_ms": 16274,
+      "after_read_ms": 16933.9
+    },
+    {
+      "netuid": 8,
+      "status": "observed",
+      "before": 256,
+      "after": 256,
+      "count_delta": 0,
+      "interval_seconds": 21.119389,
+      "before_read_ms": 1522.1,
+      "after_read_ms": 1409.9
+    }
+  ]
+}
