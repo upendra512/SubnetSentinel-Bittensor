@@ -2,6 +2,7 @@
 import argparse
 from datetime import datetime
 import json
+import math
 from pathlib import Path
 
 
@@ -9,18 +10,23 @@ def observations(report):
     if report.get("source")!="live":
         raise ValueError("live captures required")
     ids=report.get("requested")
-    if not isinstance(ids,list) or not ids or len(set(ids))!=len(ids):
+    if not isinstance(ids,list) or not 1<=len(ids)<=3 or any(type(n) is not int or not 0<=n<=65535 for n in ids) or len(set(ids))!=len(ids):
         raise ValueError("invalid requested list")
     found={}
     for row in report["observations"]:
         n=row["netuid"]
         if n in found or n not in ids or row["source"]!="live" or row["network"]!="finney" or type(row["neuron_count"]) is not int or row["neuron_count"]<1:
             raise ValueError("invalid live observation")
+        latency=row["read_elapsed_ms"]
+        if type(latency) not in (int,float) or not math.isfinite(latency) or latency<0 or not isinstance(row["sdk_version"],str) or not row["sdk_version"]:
+            raise ValueError("invalid latency or SDK version")
         stamp=datetime.fromisoformat(row["observed_at"])
         if stamp.tzinfo is None:
             raise ValueError("timestamp needs a timezone")
         found[n]=(row,stamp)
     failed=[r["netuid"] for r in report["failures"]]
+    if len(failed)!=len(set(failed)) or type(report["complete"]) is not bool:
+        raise ValueError("invalid failure list or completion flag")
     if set(found)&set(failed) or set(found)|set(failed)!=set(ids) or bool(report["complete"])!= (not failed):
         raise ValueError("missing or contradictory observations")
     return found
