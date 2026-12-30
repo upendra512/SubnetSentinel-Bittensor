@@ -1,0 +1,53 @@
+{
+  "source": "historical live SDK comparison",
+  "successful_pairs": 3,
+  "total_pairs": 3,
+  "median_read_ms": 2919.45,
+  "subnets": [
+    {
+      "netuid": 1,
+      "status": "observed",
+      "counts": [
+        256,
+        256
+      ],
+      "count_delta": 0,
+      "read_ms": [
+        3701.8,
+        2137.1
+      ],
+      "capture_interval_seconds": 20.571764
+    },
+    {
+      "netuid": 3,
+      "status": "observed",
+      "counts": [
+        1358,
+        1358
+      ],
+      "count_delta": 0,
+      "read_ms": [
+        16274,
+        16933.9
+      ],
+      "capture_interval_seconds": 21.231628
+    },
+    {
+      "netuid": 8,
+      "status": "observed",
+      "counts": [
+        256,
+        256
+      ],
+      "count_delta": 0,
+      "read_ms": [
+        1522.1,
+        1409.9
+      ],
+      "capture_interval_seconds": 21.119389
+    }
+  ],
+  "limitation": "Read latency and counts are observations; no performance or health claim.",
+  "upstream_evidence": "LIVE_REPEAT_EVIDENCE.json",
+  "workflow_run": "https://github.com/upendra512/SubnetSentinel-Bittensor/actions/runs/52616712642"
+}
