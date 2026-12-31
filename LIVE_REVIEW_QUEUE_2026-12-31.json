@@ -1,0 +1,44 @@
+{
+  "source": "derived from real historical and current SDK captures",
+  "rows": [
+    {
+      "netuid": 1,
+      "status": "no change observed",
+      "historical_count_delta": 0,
+      "current_count": 256,
+      "flag_coverage": [
+        "active",
+        "validator_permit"
+      ],
+      "reasons": [],
+      "next": "continue periodic observation"
+    },
+    {
+      "netuid": 3,
+      "status": "review change",
+      "historical_count_delta": 4,
+      "current_count": 1362,
+      "flag_coverage": [
+        "active",
+        "validator_permit"
+      ],
+      "reasons": [
+        "neuron count differs from historical capture"
+      ],
+      "next": "verify independently before diagnosis"
+    },
+    {
+      "netuid": 8,
+      "status": "no change observed",
+      "historical_count_delta": 0,
+      "current_count": 256,
+      "flag_coverage": [
+        "active",
+        "validator_permit"
+      ],
+      "reasons": [],
+      "next": "continue periodic observation"
+    }
+  ],
+  "limitation": "Not a health score or causal alarm; observed field changes only."
+}
