@@ -9,6 +9,21 @@ from importlib.metadata import version
 from time import perf_counter
 
 
+def neuron_summary(neurons):
+    """Aggregate public SDK flags only when every returned row supplies them."""
+    def get(row,field):
+        return row.get(field) if isinstance(row,dict) else getattr(row,field,None)
+    result={}
+    for field in ("active","validator_permit"):
+        flags=[get(row,field) for row in neurons]
+        if flags and all(type(v) in (int,bool) and v in (0,1) for v in flags):
+            result[field]={"available":True,"count":sum(int(v) for v in flags),
+                           "sample_count":len(flags)}
+        else:
+            result[field]={"available":False,"count":None,"sample_count":len(flags)}
+    return result
+
+
 def probe(client, netuid: int, *, sdk_version: str, source: str) -> dict:
     started = perf_counter()
     if type(netuid) is not int or not 0 <= netuid <= 65535 or source not in {"live","synthetic"}:
@@ -23,7 +38,8 @@ def probe(client, netuid: int, *, sdk_version: str, source: str) -> dict:
     return {"source": source, "network": "finney" if source == "live" else "fixture",
             "netuid": netuid, "sdk_version": sdk_version,
             "observed_at": datetime.now(timezone.utc).isoformat(), "neuron_count": count,
-            "read_elapsed_ms": round((perf_counter()-started)*1000, 1)}
+            "read_elapsed_ms": round((perf_counter()-started)*1000, 1),
+            "neuron_flags":neuron_summary(neurons)}
 
 
 def main():
@@ -37,3 +53,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
