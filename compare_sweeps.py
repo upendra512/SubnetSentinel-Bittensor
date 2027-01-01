@@ -15,7 +15,7 @@ def observations(report):
     found={}
     for row in report["observations"]:
         n=row["netuid"]
-        if n in found or n not in ids or row["source"]!="live" or row["network"]!="finney" or type(row["neuron_count"]) is not int or row["neuron_count"]<1:
+        if type(n) is not int or n in found or n not in ids or row["source"]!="live" or row["network"]!="finney" or type(row["neuron_count"]) is not int or row["neuron_count"]<1:
             raise ValueError("invalid live observation")
         latency=row["read_elapsed_ms"]
         if type(latency) not in (int,float) or not math.isfinite(latency) or latency<0 or not isinstance(row["sdk_version"],str) or not row["sdk_version"]:
@@ -25,7 +25,7 @@ def observations(report):
             raise ValueError("timestamp needs a timezone")
         found[n]=(row,stamp)
     failed=[r["netuid"] for r in report["failures"]]
-    if len(failed)!=len(set(failed)) or type(report["complete"]) is not bool:
+    if any(type(n) is not int for n in failed) or len(failed)!=len(set(failed)) or type(report["complete"]) is not bool:
         raise ValueError("invalid failure list or completion flag")
     if set(found)&set(failed) or set(found)|set(failed)!=set(ids) or bool(report["complete"])!= (not failed):
         raise ValueError("missing or contradictory observations")
@@ -38,7 +38,7 @@ def flag_counts(row):
         if name not in ("active","validator_permit") or not isinstance(item,dict):
             raise ValueError("invalid flag summary")
         count=item.get("count")
-        if item.get("sample_count")!=row["neuron_count"] or type(item.get("available")) is not bool:
+        if type(item.get("sample_count")) is not int or item.get("sample_count")!=row["neuron_count"] or type(item.get("available")) is not bool:
             raise ValueError("inconsistent flag coverage")
         if item["available"]:
             if type(count) is not int or not 0<=count<=row["neuron_count"]:
