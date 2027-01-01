@@ -1,8 +1,23 @@
 """Translate verified historical and current captures into an operator review queue."""
 import argparse,json
 from pathlib import Path
-from compare_sweeps import compare
+from compare_sweeps import compare, flag_counts
 from evidence_timeline import timeline
+
+
+FLAGS = {"active", "validator_permit"}
+
+
+def coverage(row, readings):
+    missing = {side: sorted(FLAGS - flag_counts(samples[row["netuid"]]).keys())
+               for side, samples in readings.items()}
+    shares = {}
+    for field, counts in row["flag_changes"].items():
+        before = counts["before"] / row["before"]
+        after = counts["after"] / row["after"]
+        shares[field] = {"before_pct": round(before * 100, 4), "after_pct": round(after * 100, 4),
+                         "delta_percentage_points": round((after - before) * 100, 4)}
+    return missing, shares
 
 
 def reviews(historical,current):
@@ -12,6 +27,8 @@ def reviews(historical,current):
     now=compare(*captures)
     if now!=current.get("comparison"):raise ValueError("current summary does not match raw observations")
     old={r["netuid"]:r for r in past["subnets"]}
+    readings = {side: {sample["netuid"]: sample for sample in capture["observations"]}
+                for side, capture in zip(("before", "after"), captures)}
     rows=[]
     for row in now["rows"]:
         n=row["netuid"];previous=old.get(n)
@@ -24,12 +41,23 @@ def reviews(historical,current):
         if previous and previous["status"]=="observed":
             historical_delta=row["before"]-previous["counts"][1]
             if historical_delta:changes.append("neuron count differs from historical capture")
-        rows.append({"netuid":n,"status":"review change" if changes else "no change observed",
-                    "historical_count_delta":historical_delta,"current_count":row["after"],
-                    "flag_coverage":sorted(row["flag_changes"]),"reasons":changes,
-                    "next":"verify independently before diagnosis" if changes else "continue periodic observation"})
-    return {"source":"derived from real historical and current SDK captures",
-            "rows":rows,"limitation":"Not a health score or causal alarm; observed field changes only."}
+        missing, shares = coverage(row, readings)
+        partial = any(missing.values())
+        if changes:
+            status, action = "review change", "verify independently before diagnosis"
+        elif partial:
+            status, action = "partial coverage", "repeat bounded read for missing flags"
+        else:
+            status, action = "no change observed", "continue periodic observation"
+        rows.append({"netuid": n, "status": status, "next": action,
+                     "historical_count_delta": historical_delta, "current_count": row["after"],
+                     "flag_coverage": sorted(row["flag_changes"]), "reasons": changes,
+                     "missing_flags": missing, "flag_shares": shares,
+                     "interval_seconds": row["interval_seconds"]})
+    return {"source": "derived from historical and current SDK captures",
+            "rows": rows, "fully_observed": sum(len(r.get("flag_coverage", [])) == len(FLAGS) for r in rows),
+            "requested": len(rows),
+            "limitation": "SDK counts describe a sampling window. They do not establish subnet health."}
 
 
 if __name__=="__main__":
