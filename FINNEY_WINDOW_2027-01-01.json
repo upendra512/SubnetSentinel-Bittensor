@@ -1,0 +1,117 @@
+{
+  "source": "derived from historical and current SDK captures",
+  "rows": [
+    {
+      "netuid": 1,
+      "status": "no change observed",
+      "next": "continue periodic observation",
+      "current_count": 256,
+      "flag_coverage": [
+        "active",
+        "validator_permit"
+      ],
+      "reasons": [],
+      "missing_flags": {
+        "before": [],
+        "after": []
+      },
+      "flag_shares": {
+        "active": {
+          "before_pct": 3.125,
+          "after_pct": 3.125,
+          "delta_percentage_points": 0.0
+        },
+        "validator_permit": {
+          "before_pct": 3.9062,
+          "after_pct": 3.9062,
+          "delta_percentage_points": 0.0
+        }
+      },
+      "interval_seconds": 19.478187,
+      "baseline_window": {
+        "elapsed_seconds": 216315.090392,
+        "baseline_neurons": 256,
+        "delta_to_first": 0,
+        "delta_to_last": 0
+      }
+    },
+    {
+      "netuid": 3,
+      "status": "review change",
+      "next": "verify independently before diagnosis",
+      "current_count": 1362,
+      "flag_coverage": [
+        "active",
+        "validator_permit"
+      ],
+      "reasons": [
+        "neuron count differs from earlier baseline"
+      ],
+      "missing_flags": {
+        "before": [],
+        "after": []
+      },
+      "flag_shares": {
+        "active": {
+          "before_pct": 0.0734,
+          "after_pct": 0.0734,
+          "delta_percentage_points": 0.0
+        },
+        "validator_permit": {
+          "before_pct": 0.0734,
+          "after_pct": 0.0734,
+          "delta_percentage_points": 0.0
+        }
+      },
+      "interval_seconds": 19.291695,
+      "baseline_window": {
+        "elapsed_seconds": 216313.986176,
+        "baseline_neurons": 1358,
+        "delta_to_first": 4,
+        "delta_to_last": 4
+      }
+    },
+    {
+      "netuid": 8,
+      "status": "no change observed",
+      "next": "continue periodic observation",
+      "current_count": 256,
+      "flag_coverage": [
+        "active",
+        "validator_permit"
+      ],
+      "reasons": [],
+      "missing_flags": {
+        "before": [],
+        "after": []
+      },
+      "flag_shares": {
+        "active": {
+          "before_pct": 4.6875,
+          "after_pct": 4.6875,
+          "delta_percentage_points": 0.0
+        },
+        "validator_permit": {
+          "before_pct": 5.4688,
+          "after_pct": 5.4688,
+          "delta_percentage_points": 0.0
+        }
+      },
+      "interval_seconds": 19.220473,
+      "baseline_window": {
+        "elapsed_seconds": 216314.031448,
+        "baseline_neurons": 256,
+        "delta_to_first": 0,
+        "delta_to_last": 0
+      }
+    }
+  ],
+  "fully_observed": 3,
+  "requested": 3,
+  "limitation": "SDK counts describe a sampling window. They do not establish subnet health.",
+  "baseline_coverage": 3,
+  "inputs": [
+    "https://github.com/upendra512/SubnetSentinel-Bittensor/actions/runs/52604775761",
+    "https://github.com/upendra512/SubnetSentinel-Bittensor/actions/runs/53112252671"
+  ]
+}
