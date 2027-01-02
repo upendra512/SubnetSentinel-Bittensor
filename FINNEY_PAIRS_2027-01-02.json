@@ -1,0 +1,918 @@
+{
+  "workflow_run": "https://github.com/upendra512/SubnetSentinel-Bittensor/actions/runs/53276442007",
+  "workflow_commit": "3c94f05d14c2672d2f2f342d717d373243cc8b4c",
+  "batches": [
+    {
+      "job_id": 164988890329,
+      "captures": [
+        {
+          "source": "live",
+          "requested": [
+            2,
+            4,
+            5
+          ],
+          "observations": [
+            {
+              "source": "live",
+              "network": "finney",
+              "netuid": 2,
+              "sdk_version": "11.3.15",
+              "observed_at": "2027-01-02T09:09:28.839137+00:00",
+              "neuron_count": 256,
+              "read_elapsed_ms": 5968.8,
+              "neuron_flags": {
+                "active": {
+                  "available": true,
+                  "count": 4,
+                  "sample_count": 256
+                },
+                "validator_permit": {
+                  "available": true,
+                  "count": 5,
+                  "sample_count": 256
+                }
+              }
+            },
+            {
+              "source": "live",
+              "network": "finney",
+              "netuid": 4,
+              "sdk_version": "11.3.15",
+              "observed_at": "2027-01-02T09:09:29.333888+00:00",
+              "neuron_count": 256,
+              "read_elapsed_ms": 494,
+              "neuron_flags": {
+                "active": {
+                  "available": true,
+                  "count": 9,
+                  "sample_count": 256
+                },
+                "validator_permit": {
+                  "available": true,
+                  "count": 15,
+                  "sample_count": 256
+                }
+              }
+            },
+            {
+              "source": "live",
+              "network": "finney",
+              "netuid": 5,
+              "sdk_version": "11.3.15",
+              "observed_at": "2027-01-02T09:09:29.821898+00:00",
+              "neuron_count": 256,
+              "read_elapsed_ms": 487.6,
+              "neuron_flags": {
+                "active": {
+                  "available": true,
+                  "count": 16,
+                  "sample_count": 256
+                },
+                "validator_permit": {
+                  "available": true,
+                  "count": 9,
+                  "sample_count": 256
+                }
+              }
+            }
+          ],
+          "failures": [],
+          "complete": true
+        },
+        {
+          "source": "live",
+          "requested": [
+            2,
+            4,
+            5
+          ],
+          "observations": [
+            {
+              "source": "live",
+              "network": "finney",
+              "netuid": 2,
+              "sdk_version": "11.3.15",
+              "observed_at": "2027-01-02T09:09:34.624362+00:00",
+              "neuron_count": 256,
+              "read_elapsed_ms": 4045.6,
+              "neuron_flags": {
+                "active": {
+                  "available": true,
+                  "count": 4,
+                  "sample_count": 256
+                },
+                "validator_permit": {
+                  "available": true,
+                  "count": 5,
+                  "sample_count": 256
+                }
+              }
+            },
+            {
+              "source": "live",
+              "network": "finney",
+              "netuid": 4,
+              "sdk_version": "11.3.15",
+              "observed_at": "2027-01-02T09:09:35.125987+00:00",
+              "neuron_count": 256,
+              "read_elapsed_ms": 501,
+              "neuron_flags": {
+                "active": {
+                  "available": true,
+                  "count": 9,
+                  "sample_count": 256
+                },
+                "validator_permit": {
+                  "available": true,
+                  "count": 15,
+                  "sample_count": 256
+                }
+              }
+            },
+            {
+              "source": "live",
+              "network": "finney",
+              "netuid": 5,
+              "sdk_version": "11.3.15",
+              "observed_at": "2027-01-02T09:09:35.672831+00:00",
+              "neuron_count": 256,
+              "read_elapsed_ms": 546.4,
+              "neuron_flags": {
+                "active": {
+                  "available": true,
+                  "count": 16,
+                  "sample_count": 256
+                },
+                "validator_permit": {
+                  "available": true,
+                  "count": 9,
+                  "sample_count": 256
+                }
+              }
+            }
+          ],
+          "failures": [],
+          "complete": true
+        }
+      ],
+      "comparison": {
+        "source": "live-snapshot-comparison",
+        "complete": true,
+        "interpretation": "Changes are observational only; neither count nor latency proves miner health.",
+        "rows": [
+          {
+            "netuid": 2,
+            "status": "observed",
+            "before": 256,
+            "after": 256,
+            "count_delta": 0,
+            "interval_seconds": 5.785225,
+            "before_read_ms": 5968.8,
+            "after_read_ms": 4045.6,
+            "flag_changes": {
+              "active": {
+                "before": 4,
+                "after": 4,
+                "delta": 0
+              },
+              "validator_permit": {
+                "before": 5,
+                "after": 5,
+                "delta": 0
+              }
+            }
+          },
+          {
+            "netuid": 4,
+            "status": "observed",
+            "before": 256,
+            "after": 256,
+            "count_delta": 0,
+            "interval_seconds": 5.792099,
+            "before_read_ms": 494,
+            "after_read_ms": 501,
+            "flag_changes": {
+              "active": {
+                "before": 9,
+                "after": 9,
+                "delta": 0
+              },
+              "validator_permit": {
+                "before": 15,
+                "after": 15,
+                "delta": 0
+              }
+            }
+          },
+          {
+            "netuid": 5,
+            "status": "observed",
+            "before": 256,
+            "after": 256,
+            "count_delta": 0,
+            "interval_seconds": 5.850933,
+            "before_read_ms": 487.6,
+            "after_read_ms": 546.4,
+            "flag_changes": {
+              "active": {
+                "before": 16,
+                "after": 16,
+                "delta": 0
+              },
+              "validator_permit": {
+                "before": 9,
+                "after": 9,
+                "delta": 0
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "job_id": 164988890557,
+      "captures": [
+        {
+          "source": "live",
+          "requested": [
+            1,
+            3,
+            8
+          ],
+          "observations": [
+            {
+              "source": "live",
+              "network": "finney",
+              "netuid": 1,
+              "sdk_version": "11.3.15",
+              "observed_at": "2027-01-02T09:09:28.393430+00:00",
+              "neuron_count": 256,
+              "read_elapsed_ms": 3966.2,
+              "neuron_flags": {
+                "active": {
+                  "available": true,
+                  "count": 8,
+                  "sample_count": 256
+                },
+                "validator_permit": {
+                  "available": true,
+                  "count": 10,
+                  "sample_count": 256
+                }
+              }
+            },
+            {
+              "source": "live",
+              "network": "finney",
+              "netuid": 3,
+              "sdk_version": "11.3.15",
+              "observed_at": "2027-01-02T09:09:45.290160+00:00",
+              "neuron_count": 1362,
+              "read_elapsed_ms": 16896.5,
+              "neuron_flags": {
+                "active": {
+                  "available": true,
+                  "count": 1,
+                  "sample_count": 1362
+                },
+                "validator_permit": {
+                  "available": true,
+                  "count": 1,
+                  "sample_count": 1362
+                }
+              }
+            },
+            {
+              "source": "live",
+              "network": "finney",
+              "netuid": 8,
+              "sdk_version": "11.3.15",
+              "observed_at": "2027-01-02T09:09:46.502258+00:00",
+              "neuron_count": 256,
+              "read_elapsed_ms": 1208.4,
+              "neuron_flags": {
+                "active": {
+                  "available": true,
+                  "count": 11,
+                  "sample_count": 256
+                },
+                "validator_permit": {
+                  "available": true,
+                  "count": 14,
+                  "sample_count": 256
+                }
+              }
+            }
+          ],
+          "failures": [],
+          "complete": true
+        },
+        {
+          "source": "live",
+          "requested": [
+            1,
+            3,
+            8
+          ],
+          "observations": [
+            {
+              "source": "live",
+              "network": "finney",
+              "netuid": 1,
+              "sdk_version": "11.3.15",
+              "observed_at": "2027-01-02T09:09:49.359040+00:00",
+              "neuron_count": 256,
+              "read_elapsed_ms": 2225.5,
+              "neuron_flags": {
+                "active": {
+                  "available": true,
+                  "count": 8,
+                  "sample_count": 256
+                },
+                "validator_permit": {
+                  "available": true,
+                  "count": 10,
+                  "sample_count": 256
+                }
+              }
+            },
+            {
+              "source": "live",
+              "network": "finney",
+              "netuid": 3,
+              "sdk_version": "11.3.15",
+              "observed_at": "2027-01-02T09:10:09.898482+00:00",
+              "neuron_count": 1362,
+              "read_elapsed_ms": 20539.2,
+              "neuron_flags": {
+                "active": {
+                  "available": true,
+                  "count": 1,
+                  "sample_count": 1362
+                },
+                "validator_permit": {
+                  "available": true,
+                  "count": 1,
+                  "sample_count": 1362
+                }
+              }
+            },
+            {
+              "source": "live",
+              "network": "finney",
+              "netuid": 8,
+              "sdk_version": "11.3.15",
+              "observed_at": "2027-01-02T09:10:11.269306+00:00",
+              "neuron_count": 256,
+              "read_elapsed_ms": 1367.5,
+              "neuron_flags": {
+                "active": {
+                  "available": true,
+                  "count": 11,
+                  "sample_count": 256
+                },
+                "validator_permit": {
+                  "available": true,
+                  "count": 14,
+                  "sample_count": 256
+                }
+              }
+            }
+          ],
+          "failures": [],
+          "complete": true
+        }
+      ],
+      "comparison": {
+        "source": "live-snapshot-comparison",
+        "complete": true,
+        "interpretation": "Changes are observational only; neither count nor latency proves miner health.",
+        "rows": [
+          {
+            "netuid": 1,
+            "status": "observed",
+            "before": 256,
+            "after": 256,
+            "count_delta": 0,
+            "interval_seconds": 20.96561,
+            "before_read_ms": 3966.2,
+            "after_read_ms": 2225.5,
+            "flag_changes": {
+              "active": {
+                "before": 8,
+                "after": 8,
+                "delta": 0
+              },
+              "validator_permit": {
+                "before": 10,
+                "after": 10,
+                "delta": 0
+              }
+            }
+          },
+          {
+            "netuid": 3,
+            "status": "observed",
+            "before": 1362,
+            "after": 1362,
+            "count_delta": 0,
+            "interval_seconds": 24.608322,
+            "before_read_ms": 16896.5,
+            "after_read_ms": 20539.2,
+            "flag_changes": {
+              "active": {
+                "before": 1,
+                "after": 1,
+                "delta": 0
+              },
+              "validator_permit": {
+                "before": 1,
+                "after": 1,
+                "delta": 0
+              }
+            }
+          },
+          {
+            "netuid": 8,
+            "status": "observed",
+            "before": 256,
+            "after": 256,
+            "count_delta": 0,
+            "interval_seconds": 24.767048,
+            "before_read_ms": 1208.4,
+            "after_read_ms": 1367.5,
+            "flag_changes": {
+              "active": {
+                "before": 11,
+                "after": 11,
+                "delta": 0
+              },
+              "validator_permit": {
+                "before": 14,
+                "after": 14,
+                "delta": 0
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "job_id": 164988890560,
+      "captures": [
+        {
+          "source": "live",
+          "requested": [
+            6,
+            7,
+            9
+          ],
+          "observations": [
+            {
+              "source": "live",
+              "network": "finney",
+              "netuid": 6,
+              "sdk_version": "11.3.15",
+              "observed_at": "2027-01-02T09:09:55.489700+00:00",
+              "neuron_count": 256,
+              "read_elapsed_ms": 4356.5,
+              "neuron_flags": {
+                "active": {
+                  "available": true,
+                  "count": 9,
+                  "sample_count": 256
+                },
+                "validator_permit": {
+                  "available": true,
+                  "count": 23,
+                  "sample_count": 256
+                }
+              }
+            },
+            {
+              "source": "live",
+              "network": "finney",
+              "netuid": 7,
+              "sdk_version": "11.3.15",
+              "observed_at": "2027-01-02T09:09:55.893461+00:00",
+              "neuron_count": 256,
+              "read_elapsed_ms": 403.3,
+              "neuron_flags": {
+                "active": {
+                  "available": true,
+                  "count": 3,
+                  "sample_count": 256
+                },
+                "validator_permit": {
+                  "available": true,
+                  "count": 6,
+                  "sample_count": 256
+                }
+              }
+            },
+            {
+              "source": "live",
+              "network": "finney",
+              "netuid": 9,
+              "sdk_version": "11.3.15",
+              "observed_at": "2027-01-02T09:10:02.676364+00:00",
+              "neuron_count": 256,
+              "read_elapsed_ms": 6782.3,
+              "neuron_flags": {
+                "active": {
+                  "available": true,
+                  "count": 11,
+                  "sample_count": 256
+                },
+                "validator_permit": {
+                  "available": true,
+                  "count": 13,
+                  "sample_count": 256
+                }
+              }
+            }
+          ],
+          "failures": [],
+          "complete": true
+        },
+        {
+          "source": "live",
+          "requested": [
+            6,
+            7,
+            9
+          ],
+          "observations": [
+            {
+              "source": "live",
+              "network": "finney",
+              "netuid": 6,
+              "sdk_version": "11.3.15",
+              "observed_at": "2027-01-02T09:10:08.280139+00:00",
+              "neuron_count": 256,
+              "read_elapsed_ms": 4801.5,
+              "neuron_flags": {
+                "active": {
+                  "available": true,
+                  "count": 9,
+                  "sample_count": 256
+                },
+                "validator_permit": {
+                  "available": true,
+                  "count": 23,
+                  "sample_count": 256
+                }
+              }
+            },
+            {
+              "source": "live",
+              "network": "finney",
+              "netuid": 7,
+              "sdk_version": "11.3.15",
+              "observed_at": "2027-01-02T09:10:08.825471+00:00",
+              "neuron_count": 256,
+              "read_elapsed_ms": 544.8,
+              "neuron_flags": {
+                "active": {
+                  "available": true,
+                  "count": 3,
+                  "sample_count": 256
+                },
+                "validator_permit": {
+                  "available": true,
+                  "count": 6,
+                  "sample_count": 256
+                }
+              }
+            },
+            {
+              "source": "live",
+              "network": "finney",
+              "netuid": 9,
+              "sdk_version": "11.3.15",
+              "observed_at": "2027-01-02T09:10:16.689961+00:00",
+              "neuron_count": 256,
+              "read_elapsed_ms": 7864.1,
+              "neuron_flags": {
+                "active": {
+                  "available": true,
+                  "count": 11,
+                  "sample_count": 256
+                },
+                "validator_permit": {
+                  "available": true,
+                  "count": 13,
+                  "sample_count": 256
+                }
+              }
+            }
+          ],
+          "failures": [],
+          "complete": true
+        }
+      ],
+      "comparison": {
+        "source": "live-snapshot-comparison",
+        "complete": true,
+        "interpretation": "Changes are observational only; neither count nor latency proves miner health.",
+        "rows": [
+          {
+            "netuid": 6,
+            "status": "observed",
+            "before": 256,
+            "after": 256,
+            "count_delta": 0,
+            "interval_seconds": 12.790439,
+            "before_read_ms": 4356.5,
+            "after_read_ms": 4801.5,
+            "flag_changes": {
+              "active": {
+                "before": 9,
+                "after": 9,
+                "delta": 0
+              },
+              "validator_permit": {
+                "before": 23,
+                "after": 23,
+                "delta": 0
+              }
+            }
+          },
+          {
+            "netuid": 7,
+            "status": "observed",
+            "before": 256,
+            "after": 256,
+            "count_delta": 0,
+            "interval_seconds": 12.93201,
+            "before_read_ms": 403.3,
+            "after_read_ms": 544.8,
+            "flag_changes": {
+              "active": {
+                "before": 3,
+                "after": 3,
+                "delta": 0
+              },
+              "validator_permit": {
+                "before": 6,
+                "after": 6,
+                "delta": 0
+              }
+            }
+          },
+          {
+            "netuid": 9,
+            "status": "observed",
+            "before": 256,
+            "after": 256,
+            "count_delta": 0,
+            "interval_seconds": 14.013597,
+            "before_read_ms": 6782.3,
+            "after_read_ms": 7864.1,
+            "flag_changes": {
+              "active": {
+                "before": 11,
+                "after": 11,
+                "delta": 0
+              },
+              "validator_permit": {
+                "before": 13,
+                "after": 13,
+                "delta": 0
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "job_id": 164988890569,
+      "captures": [
+        {
+          "source": "live",
+          "requested": [
+            10,
+            11,
+            12
+          ],
+          "observations": [
+            {
+              "source": "live",
+              "network": "finney",
+              "netuid": 10,
+              "sdk_version": "11.3.15",
+              "observed_at": "2027-01-02T09:10:36.541663+00:00",
+              "neuron_count": 256,
+              "read_elapsed_ms": 6490.4,
+              "neuron_flags": {
+                "active": {
+                  "available": true,
+                  "count": 11,
+                  "sample_count": 256
+                },
+                "validator_permit": {
+                  "available": true,
+                  "count": 14,
+                  "sample_count": 256
+                }
+              }
+            },
+            {
+              "source": "live",
+              "network": "finney",
+              "netuid": 11,
+              "sdk_version": "11.3.15",
+              "observed_at": "2027-01-02T09:10:47.882684+00:00",
+              "neuron_count": 256,
+              "read_elapsed_ms": 11340.4,
+              "neuron_flags": {
+                "active": {
+                  "available": true,
+                  "count": 6,
+                  "sample_count": 256
+                },
+                "validator_permit": {
+                  "available": true,
+                  "count": 7,
+                  "sample_count": 256
+                }
+              }
+            },
+            {
+              "source": "live",
+              "network": "finney",
+              "netuid": 12,
+              "sdk_version": "11.3.15",
+              "observed_at": "2027-01-02T09:10:48.997541+00:00",
+              "neuron_count": 64,
+              "read_elapsed_ms": 1113.5,
+              "neuron_flags": {
+                "active": {
+                  "available": true,
+                  "count": 6,
+                  "sample_count": 64
+                },
+                "validator_permit": {
+                  "available": true,
+                  "count": 7,
+                  "sample_count": 64
+                }
+              }
+            }
+          ],
+          "failures": [],
+          "complete": true
+        },
+        {
+          "source": "live",
+          "requested": [
+            10,
+            11,
+            12
+          ],
+          "observations": [
+            {
+              "source": "live",
+              "network": "finney",
+              "netuid": 10,
+              "sdk_version": "11.3.15",
+              "observed_at": "2027-01-02T09:10:55.007928+00:00",
+              "neuron_count": 256,
+              "read_elapsed_ms": 5197.2,
+              "neuron_flags": {
+                "active": {
+                  "available": true,
+                  "count": 11,
+                  "sample_count": 256
+                },
+                "validator_permit": {
+                  "available": true,
+                  "count": 14,
+                  "sample_count": 256
+                }
+              }
+            },
+            {
+              "source": "live",
+              "network": "finney",
+              "netuid": 11,
+              "sdk_version": "11.3.15",
+              "observed_at": "2027-01-02T09:11:06.549270+00:00",
+              "neuron_count": 256,
+              "read_elapsed_ms": 11540.7,
+              "neuron_flags": {
+                "active": {
+                  "available": true,
+                  "count": 6,
+                  "sample_count": 256
+                },
+                "validator_permit": {
+                  "available": true,
+                  "count": 7,
+                  "sample_count": 256
+                }
+              }
+            },
+            {
+              "source": "live",
+              "network": "finney",
+              "netuid": 12,
+              "sdk_version": "11.3.15",
+              "observed_at": "2027-01-02T09:11:07.966254+00:00",
+              "neuron_count": 64,
+              "read_elapsed_ms": 1415.8,
+              "neuron_flags": {
+                "active": {
+                  "available": true,
+                  "count": 6,
+                  "sample_count": 64
+                },
+                "validator_permit": {
+                  "available": true,
+                  "count": 7,
+                  "sample_count": 64
+                }
+              }
+            }
+          ],
+          "failures": [],
+          "complete": true
+        }
+      ],
+      "comparison": {
+        "source": "live-snapshot-comparison",
+        "complete": true,
+        "interpretation": "Changes are observational only; neither count nor latency proves miner health.",
+        "rows": [
+          {
+            "netuid": 10,
+            "status": "observed",
+            "before": 256,
+            "after": 256,
+            "count_delta": 0,
+            "interval_seconds": 18.466265,
+            "before_read_ms": 6490.4,
+            "after_read_ms": 5197.2,
+            "flag_changes": {
+              "active": {
+                "before": 11,
+                "after": 11,
+                "delta": 0
+              },
+              "validator_permit": {
+                "before": 14,
+                "after": 14,
+                "delta": 0
+              }
+            }
+          },
+          {
+            "netuid": 11,
+            "status": "observed",
+            "before": 256,
+            "after": 256,
+            "count_delta": 0,
+            "interval_seconds": 18.666586,
+            "before_read_ms": 11340.4,
+            "after_read_ms": 11540.7,
+            "flag_changes": {
+              "active": {
+                "before": 6,
+                "after": 6,
+                "delta": 0
+              },
+              "validator_permit": {
+                "before": 7,
+                "after": 7,
+                "delta": 0
+              }
+            }
+          },
+          {
+            "netuid": 12,
+            "status": "observed",
+            "before": 64,
+            "after": 64,
+            "count_delta": 0,
+            "interval_seconds": 18.968713,
+            "before_read_ms": 1113.5,
+            "after_read_ms": 1415.8,
+            "flag_changes": {
+              "active": {
+                "before": 6,
+                "after": 6,
+                "delta": 0
+              },
+              "validator_permit": {
+                "before": 7,
+                "after": 7,
+                "delta": 0
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
